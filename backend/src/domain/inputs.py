@@ -34,6 +34,7 @@ class Payload(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
 
     frames: int = Field(ge=1, le=64)
+    write_quota: int | None = Field(default=None, ge=1, le=512)
     pages: list[Page] = Field(min_length=1, max_length=512)
     events: list[Event] = Field(min_length=1, max_length=512)
 

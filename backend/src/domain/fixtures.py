@@ -4,12 +4,20 @@ _ORDERS = [
     ("read", 3), ("unpin", 0), ("write", 0), ("unpin", 2), ("read", 4),
     ("read", 1), ("write", 4),
 ]
+_EXTRA = [("write", 2), ("write", 3)]
 
 SAMPLE = {
     "frames": 2,
+    "write_quota": 2,
     "pages": [
         {"code": code, "read_ms": 4 + index, "write_ms": 10 + index}
         for index, code in enumerate(_CODES)
     ],
-    "events": [{"op": kind, "code": _CODES[index]} for kind, index in _ORDERS] + [{"op": "flush"}],
+    "events": [
+        *[{"op": kind, "code": _CODES[index]} for kind, index in _ORDERS],
+        {"op": "flush"},
+        *[{"op": kind, "code": _CODES[index]} for kind, index in _EXTRA],
+        {"op": "flush"},
+        {"op": "flush"},
+    ],
 }
